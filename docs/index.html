@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nhutruong-struct/tap: small Mac apps, installed with one command</title>
+<meta name="description" content="A Homebrew tap with small, open-source Mac apps. Signed, notarized by Apple and installed with one command.">
+<link rel="canonical" href="https://nhutruong-struct.github.io/homebrew-tap/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#12181c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Small Mac apps, installed with one command">
+<meta property="og:description" content="A Homebrew tap with small, open-source Mac apps. Signed, notarized by Apple and installed with one command.">
+<meta property="og:url" content="https://nhutruong-struct.github.io/homebrew-tap/">
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #fff; --ink: #10191d; --soft: #4a5a61; --line: #d8e0e3; --link: #0a7469;
+    --night: #12181c; --lit: #2dd4bf; --field: #1d262b; --field-line: #35424a;
+    --text: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --code: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #0f1519; --ink: #e9f0f2; --soft: #a4b4ba; --line: #2a363c; --link: #4fdccb; --night: #090d0f; }
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 var(--text); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+  h1, h2, h3, p { margin: 0; }
+  h1, h2, h3 { font-weight: 650; text-wrap: balance; }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); line-height: 1.08; letter-spacing: -.032em; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.2; letter-spacing: -.02em; }
+  h3 { font-size: 1.4rem; line-height: 1.3; letter-spacing: -.01em; }
+  a { color: var(--link); text-underline-offset: .18em; }
+  :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; border-radius: 6px; }
+
+  header { background: var(--night); color: #fff; padding: 22px 0 clamp(56px, 8vw, 92px); }
+  header :focus-visible { outline-color: var(--lit); }
+  .top { display: flex; align-items: center; gap: 12px 24px; }
+  .top a { color: #fff; text-decoration: none; padding: 8px 0; }
+  .top a:hover { color: var(--lit); }
+  .brand { display: flex; align-items: center; gap: 11px; margin-right: auto; font: 600 1rem/1 var(--code); }
+  .brand img { border: 1px solid var(--field-line); border-radius: 8px; }
+  h1 { margin-top: clamp(52px, 8vw, 92px); max-width: 13em; }
+  .lead { margin-top: 20px; max-width: 36em; color: #b9c7cc; font-size: clamp(1.06rem, 2vw, 1.2rem); }
+
+  main section { padding: clamp(48px, 7vw, 80px) 0 0; }
+  main section:last-child { padding-bottom: clamp(56px, 8vw, 92px); }
+
+  .app { display: grid; grid-template-columns: 72px 1fr; gap: 6px 22px; margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line); }
+  .app > img { grid-row: 1 / 4; }
+  .app p { color: var(--soft); max-width: 40em; }
+  .app .needs { font-size: .95rem; }
+  .app .needs a { margin-left: 16px; white-space: nowrap; }
+  .app .cmd { grid-column: 1 / -1; margin-top: 16px; }
+
+  .cmd { display: flex; align-items: center; gap: 12px; background: var(--night); color: #edf3f4; border: 1px solid var(--field-line); border-radius: 12px; padding: 8px 8px 8px 18px; font: .95rem/1.5 var(--code); }
+  .cmd code { flex: 1; font: inherit; padding: 6px 0; overflow-wrap: anywhere; }
+  .cmd code::before { content: "$ "; color: var(--lit); }
+  .cmd button { flex: none; min-width: 84px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #0b7f73; color: #fff; font: 600 .95rem/1 var(--text); cursor: pointer; }
+  .cmd button:hover { background: #0a6f65; }
+  .cmd :focus-visible { outline-color: var(--lit); }
+
+  dl { margin: 28px 0 0; }
+  dl div { display: grid; grid-template-columns: 210px 1fr; gap: 4px 28px; padding: 20px 0; border-top: 1px solid var(--line); }
+  dt { font-weight: 600; }
+  dd { margin: 0; color: var(--soft); }
+  dd code { display: block; margin-bottom: 4px; color: var(--ink); font: .95rem/1.5 var(--code); overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    dl div { grid-template-columns: 1fr; }
+    .app { grid-template-columns: 56px 1fr; gap: 6px 16px; }
+    .app > img { width: 56px; height: 56px; grid-row: 1; }
+    .app h3 { align-self: center; }
+    .app p { grid-column: 1 / -1; }
+    .app .needs a { margin: 0 16px 0 0; }
+    .app .needs span { display: block; }
+    .cmd { flex-direction: column; align-items: stretch; padding: 12px; }
+    .cmd code { padding: 2px 4px; }
+  }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 36px; color: var(--soft); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  footer span { margin-right: auto; }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <nav class="top" aria-label="Main">
+    <a class="brand" href="./"><img src="icon.svg" width="34" height="34" alt="">nhutruong-struct/tap</a>
+    <a href="https://github.com/nhutruong-struct/homebrew-tap">GitHub</a>
+  </nav>
+  <h1>Small Mac apps, installed with one command</h1>
+  <p class="lead">Open source, signed and checked by Apple. You need <a href="https://brew.sh" style="color: inherit">Homebrew</a>; paste a command into Terminal and the app is in your Applications folder.</p>
+</div></header>
+
+<main>
+<section id="apps"><div class="wrap">
+  <h2>Apps</h2>
+
+  <article class="app" id="snaplite">
+    <img src="snaplite.svg" width="72" height="72" alt="">
+    <h3>SnapLite</h3>
+    <p>Capture any part of the screen, draw on it, then copy, save or pin it. Record the screen to MP4 or GIF. It waits in the menu bar and opens with ⇧⌘2.</p>
+    <p class="needs"><span>macOS 15 or later, Apple silicon</span> <a href="https://nhutruong-struct.github.io/snap-lite/">Website</a><a href="https://github.com/nhutruong-struct/snap-lite">Source</a></p>
+    <div class="cmd"><code>brew install --cask nhutruong-struct/tap/snaplite</code></div>
+  </article>
+
+  <!-- The next app: copy the article above, with its icon beside this file. -->
+</div></section>
+
+<section id="use"><div class="wrap">
+  <h2>Update and remove</h2>
+  <dl>
+    <div><dt>Update</dt><dd><code>brew upgrade --cask --greedy nhutruong-struct/tap/snaplite</code>SnapLite can also do it itself: Settings, About, Check for updates.</dd></div>
+    <div><dt>Remove</dt><dd><code>brew uninstall --cask snaplite</code>Your settings stay, in case you come back.</dd></div>
+    <div><dt>Remove with the settings</dt><dd><code>brew uninstall --cask --zap snaplite</code>Your pictures and videos stay all the same.</dd></div>
+  </dl>
+</div></section>
+
+<section id="safe"><div class="wrap">
+  <h2>What you are installing</h2>
+  <dl>
+    <div><dt>Checked by Apple</dt><dd>Every app is signed with a Developer ID and notarized, so macOS opens it without a detour.</dd></div>
+    <div><dt>The file you expect</dt><dd>Homebrew loads the app from its release on GitHub and compares the SHA-256 with the one in this tap.</dd></div>
+    <div><dt>Only what you chose</dt><dd>With the full name in the command, Homebrew trusts that one app, not everything here.</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>nhutruong-struct/tap</span>
+  <a href="https://github.com/nhutruong-struct/homebrew-tap/issues">Report a problem</a>
+  <a href="https://github.com/nhutruong-struct">More projects</a>
+</div></footer>
+
+<script>
+  // Without scripts the commands are still there to be selected.
+  for (const box of document.querySelectorAll('.cmd')) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = 'Copy';
+    button.setAttribute('aria-live', 'polite');
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(box.querySelector('code').textContent);
+        button.textContent = 'Copied';
+      } catch {
+        getSelection().selectAllChildren(box.querySelector('code'));
+        button.textContent = 'Press ⌘C';
+      }
+      setTimeout(() => button.textContent = 'Copy', 2000);
+    };
+    box.append(button);
+  }
+</script>
+</body>
+</html>
