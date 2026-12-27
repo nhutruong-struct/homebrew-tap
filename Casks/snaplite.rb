@@ -2,8 +2,7 @@ cask "snaplite" do
   version "2.0.0"
   sha256 "4f6b76d9ce15b4287660f26d9b316972ded5f6163f1a84b3124fdb88c700d9c5"
 
-  url "https://github.com/nhutruong-struct/snap-lite/releases/download/v#{version}/SnapLite-#{version}-macos-arm64.dmg",
-      verified: "github.com/nhutruong-struct/snap-lite/"
+  url "https://github.com/nhutruong-struct/snap-lite/releases/download/v#{version}/SnapLite-#{version}-macos-arm64.dmg"
   name "SnapLite"
   desc "Capture, mark up and record the screen"
   homepage "https://nhutruong-struct.github.io/snap-lite/"
