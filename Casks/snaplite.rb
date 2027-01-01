@@ -1,6 +1,6 @@
 cask "snaplite" do
-  version "2.3.0"
-  sha256 "876070ad4f44f477b8f4c0090772be14cd59af330fd3e67238dfda8d1fee7acd"
+  version "2.3.1"
+  sha256 "1c4bc38aa4cfde046d27de88ed8ff4bd4745f16588433a10eefd684fa6547b10"
 
   url "https://github.com/nhutruong-struct/snap-lite/releases/download/v#{version}/SnapLite-#{version}-macos-arm64.dmg"
   name "SnapLite"
